@@ -1,25 +1,30 @@
-import logo from './logo.svg';
+import {BrowserRouter,Routes,Route} from "react-router-dom";
+import Header from './Components/Header';
+import Coins from './Components/Coins';
+import Blog from './Components/Blog';
+import Home from './Components/Home';
+import Forms from './Components/Forms';
+import Login from './Components/Login';
 import './App.css';
 
 function App() {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+   <div>
+    <BrowserRouter>
+      <Header />
+        <Routes>
+          <Route path='/' element={<Home/>}>Forms</Route>
+          <Route path='/coins' element={<Coins/>}>Coins</Route>
+          <Route path='/blog' element={<Blog/>}>Blogs</Route>
+          <Route path='/form' element={<Forms/>}>Form</Route>
+          <Route path='/login' element={<Login/>}>Form</Route>
+        </Routes>
+    </BrowserRouter>
+  </div>
+  )
 }
+
+
 
 export default App;
